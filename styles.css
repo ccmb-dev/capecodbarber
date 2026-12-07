@@ -1,0 +1,258 @@
+/* Cape Cod Mobile Barbering — styles */
+
+:root {
+  --white:      #ffffff;
+  --tint:       #f3f4f7;   /* very light navy, for alternating sections */
+  --ink:        #000000;   /* black — body text */
+  --navy:       #383e4e;   /* rgb(56, 62, 78) — headings, footer */
+  --maroon:     #82323e;   /* rgb(130, 50, 62) — prices, buttons, links */
+  --maroon-dark:#6a2833;
+  --ink-soft:   #383e4e;
+  --line:       #e2e4ea;
+  --shadow:     0 6px 24px rgba(56, 62, 78, 0.12);
+  --display:    "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans:       "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--maroon); }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-logo { width: 38px; height: 38px; object-fit: contain; }
+
+.brand-name {
+  font-family: var(--display);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.site-nav { display: flex; gap: 1.4rem; }
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.site-nav a:hover { color: var(--maroon); }
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.25rem 3rem;
+  background: linear-gradient(180deg, var(--tint), var(--white));
+}
+
+.hero-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  margin: 0.2rem 0 0.4rem;
+  color: var(--navy);
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+}
+
+.tagline {
+  font-family: var(--sans);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--maroon);
+  margin: 0 0 1.75rem;
+}
+
+.banner {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--maroon);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.banner strong { display: block; margin-bottom: 0.35rem; color: var(--ink); }
+.banner span { font-size: 0.95rem; color: var(--ink-soft); }
+.banner em { color: var(--ink-soft); }
+
+/* ---------- Sections ---------- */
+.section { padding: 3.5rem 1.25rem; }
+.section-alt { background: var(--tint); }
+
+.section-inner { max-width: 860px; margin: 0 auto; }
+
+.section h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  color: var(--navy);
+  margin: 0 0 1rem;
+}
+
+.lead { font-size: 1.12rem; color: var(--ink-soft); }
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.about-photo img {
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  height: auto;
+  background: var(--tint);
+}
+.about-text h2 { margin-top: 0; }
+
+/* ---------- Price cards ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0.75rem;
+}
+.price-card {
+  flex: 1 1 200px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.price-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.price {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--maroon);
+  margin: 0.2rem 0;
+  line-height: 1;
+}
+.price-note { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+
+.fine-print { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* ---------- Galleries ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.gallery img {
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--white);
+}
+
+.gallery-portrait img { aspect-ratio: 3 / 4; }
+
+/* ---------- Contact ---------- */
+.contact { text-align: center; }
+.email-button {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.75rem;
+  background: var(--maroon);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow);
+  transition: background 0.15s, transform 0.15s;
+}
+.email-button:hover { background: var(--navy); transform: translateY(-1px); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #e6e8ee;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+}
+.site-footer p { margin: 0.25rem 0; }
+.site-footer strong { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.site-footer a { color: #fff; }
+.tagline-small { font-style: italic; color: #c9ccd6; margin-top: 0.5rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 680px) {
+  .site-nav { gap: 1rem; }
+  .brand-name { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 480px; margin: 0 auto; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-portrait { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .site-header { padding: 0.5rem 1rem; }
+  .site-nav a { white-space: nowrap; font-size: 0.88rem; }
+}
+@media (max-width: 400px) {
+  .site-nav { gap: 0.7rem; }
+  .site-nav a { font-size: 0.82rem; }
+}
